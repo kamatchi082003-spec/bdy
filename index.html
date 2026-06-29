@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Birthday Surprise ❤️</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family:Arial,sans-serif;
+            background:linear-gradient(135deg,#ff758c,#ff7eb3);
+            overflow:hidden;
+            color:white;
+            text-align:center;
+        }
+
+        /* Chat Page */
+        #chatPage{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .chat-box{
+            width:350px;
+            background:white;
+            padding:20px;
+            border-radius:20px;
+            box-shadow:0 0 20px rgba(0,0,0,0.3);
+        }
+
+        .msg{
+            background:#dcf8c6;
+            color:black;
+            padding:10px 15px;
+            border-radius:15px;
+            margin:10px 0;
+            width:fit-content;
+            max-width:80%;
+            opacity:0;
+            animation:fadeIn 1s forwards;
+        }
+
+        @keyframes fadeIn{
+            from{
+                opacity:0;
+                transform:translateY(20px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        .buttons{
+            margin-top:20px;
+            position:relative;
+            height:100px;
+        }
+
+        button{
+            padding:10px 20px;
+            border:none;
+            border-radius:20px;
+            cursor:pointer;
+            font-size:18px;
+        }
+
+        #yesBtn{
+            background:#25D366;
+            color:white;
+        }
+
+        #noBtn{
+            background:#ff4d4d;
+            color:white;
+            position:absolute;
+            left:180px;
+        }
+
+        /* Birthday Page */
+        #birthdayPage{
+            display:none;
+            padding-top:30px;
+        }
+
+        #message{
+            font-size:28px;
+            color:yellow;
+            padding:20px;
+        }
+
+        #photo{
+            width:300px;
+            height:400px;
+            object-fit:cover;
+            border-radius:20px;
+            box-shadow:0 0 20px white;
+        }
+
+        .heart{
+            position:absolute;
+            font-size:30px;
+            animation:float 6s linear infinite;
+        }
+
+        @keyframes float{
+            from{
+                transform:translateY(100vh);
+            }
+            to{
+                transform:translateY(-100vh);
+            }
+        }
+
+        #openBtn{
+            padding:15px 30px;
+            font-size:20px;
+            background:#ff1493;
+            color:white;
+            border:none;
+            border-radius:30px;
+            margin-bottom:20px;
+        }
+
+        #secretGame{
+            display:none;
+            margin-top:30px;
+        }
+
+        #hiddenHeart{
+            font-size:80px;
+            cursor:pointer;
+            animation:pulse 1s infinite;
+        }
+
+        @keyframes pulse{
+            0%{transform:scale(1);}
+            50%{transform:scale(1.2);}
+            100%{transform:scale(1);}
+        }
+
+        #loveMsg{
+            display:none;
+            color:yellow;
+            font-size:35px;
+            margin-top:20px;
+        }
+
+        #endingScreen{
+            display:none;
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.9);
+            color:white;
+            justify-content:center;
+            align-items:center;
+            flex-direction:column;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Chat Page -->
+<div id="chatPage">
+
+    <div class="chat-box">
+
+        <div id="chatArea"></div>
+
+        <div class="buttons">
+            <button id="yesBtn" onclick="showSurprise()">Yes ❤️</button>
+            <button id="noBtn">No 😜</button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Birthday Page -->
+<div id="birthdayPage">
+
+    <h1>🎉 Happy Birthday Partner ❤️</h1>
+
+    <div id="message"></div>
+
+    <!-- Open Button -->
+    <button id="openBtn" onclick="openSecret()">
+        🎁 Open Special Surprise
+    </button>
+
+    <br><br>
+
+    <img id="photo" src="c:\Users\ELCOT\Downloads\a1.jpeg">
+
+    
+   
+    
+
+<div id="endingScreen">
+    <h1>❤️ Thank You ❤️</h1>
+    <h2>Thank you for being a part of my life ❤️</h2>
+    <h2>Happy Birthday Once Again 🎂🥳</h2>
+    <h2>  ❤️🥰 I Love You So Much ❤️🥰</h2>
+</div>
+
+<!-- Music -->
+<audio id="song" loop>
+    <source src="c:\Users\ELCOT\Downloads\Vaarayo-Vaarayo-MassTamilan.dev.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+// Chat Messages
+const messages = [
+    "Hi 😊",
+    "I have a surprise for you 🎁",
+    "Ready? 😍",
+    "Click Yes to see your surprise ❤️"
+];
+
+let chatIndex = 0;
+
+function showMessages(){
+
+    if(chatIndex < messages.length){
+
+        let div = document.createElement("div");
+        div.className = "msg";
+        div.innerText = messages[chatIndex];
+
+        document.getElementById("chatArea").appendChild(div);
+
+        chatIndex++;
+
+        setTimeout(showMessages,1500);
+    }
+}
+
+showMessages();
+
+// No Button Escape
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",()=>{
+
+    let x = Math.random()*250;
+    let y = Math.random()*50;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+// Yes Click
+function showSurprise(){
+
+    document.getElementById("chatPage").style.display="none";
+    document.getElementById("birthdayPage").style.display="block";
+
+    document.getElementById("song").play();
+
+    // Hearts Animation
+    for(let i=0;i<25;i++){
+
+        let heart = document.createElement("div");
+
+        heart.innerHTML = "❤️";
+        heart.className = "heart";
+
+        heart.style.left = Math.random()*100 + "vw";
+        heart.style.animationDuration =
+              (4 + Math.random()*4) + "s";
+
+        document.body.appendChild(heart);
+    }
+
+    // Typing Message
+    let text =
+    "You are the most special person in my life. Every moment with you is special. You make my life beautiful and meaningful. May your day be filled with love, joy, and happiness. 💕 Happy Birthday Partner ❤️";
+
+    let i = 0;
+
+    let timer = setInterval(()=>{
+
+        if(i < text.length){
+
+            document.getElementById("message").innerHTML +=
+            text.charAt(i);
+
+            i++;
+
+        }else{
+            clearInterval(timer);
+        }
+
+    },100);
+}
+
+function openSecret() {
+
+   
+    document.getElementById("openBtn").style.display = "none";
+
+    // Show Ending Screen after 5 seconds
+    setTimeout(function() {
+        document.getElementById("endingScreen").style.display = "flex";
+    }, 3000);
+
+}
+
+
+</script>
+
+</body>
+</html>
